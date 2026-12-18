@@ -1,0 +1,111 @@
+@font-face { font-family: Song; src: url(lxgw-neo-zhisong.ttf); font-display: swap }
+@font-face { font-family: Brush; src: url(longcang-brush.ttf); font-display: swap }
+* { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none }
+[hidden] { display: none !important }
+body {
+  margin: 0; overflow: hidden; background: #080e16; color: #ffefd2;
+  font: 16px Song,serif; -webkit-tap-highlight-color: transparent;
+}
+body::before {
+  content: ""; position: fixed; inset: -20px; z-index: -1;
+  background: linear-gradient(#07102155,#050a12), url(gate.png) center / cover;
+  filter: blur(15px); opacity: .6;
+}
+main {
+  position: absolute;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  container-type: size; display: grid; place-items: center;
+}
+#field {
+  width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden;
+  box-shadow: 0 0 34px #030610; container-type: inline-size;
+}
+canvas { width: 100%; height: 100%; display: block; outline: none; cursor: crosshair }
+header {
+  position: absolute; inset: 0 0 auto; padding: 2.5% 3% 6%; pointer-events: none;
+  background: linear-gradient(#050912eb,transparent); text-shadow: 0 2px 3px #000;
+  font-size: clamp(12px,1.55cqw,23px);
+}
+#stats { width: 21%; font-family: Song,serif }
+#hp { color: #edbe77 }
+#life { background: #251619; margin: .4em 0; height: .36em }
+#life i { display: block; height: 100%; background: #ef815b; transition: width .16s }
+#ammo { font-size: .88em; color: #efcc86; white-space: nowrap }
+#mission { position: absolute; top: 17%; left: 50%; text-align: center; transform: translateX(-50%); white-space: nowrap }
+#mission b { font-size: 1.4em; letter-spacing: .12em; color: #ffdc94 }
+#detail { display: block; margin-top: .35em }
+aside {
+  pointer-events: none; position: absolute; top: 3%; right: max(10%,64px);
+  text-align: right; line-height: 1.6; font: clamp(12px,1.22cqw,18px)/1.6 Song,serif;
+  color: #ede3d2d9; text-shadow: 0 1px 3px #050810;
+}
+button, #stick {
+  border: 1px solid #eabb7e99; color: #ffdfa4; font: inherit; cursor: pointer;
+  background: radial-gradient(circle,#263040df,#111723ec); box-shadow: inset 0 0 0 4px #0f141f,0 6px 12px #02050862;
+}
+button.down, button:hover { border-color: #ffdda4; color: white; background: #713831 }
+#pause { position: absolute; right: 12px; top: 12px; border-radius: 50%; width: 44px; height: 44px }
+#menu {
+  position: absolute; inset: 0; display: grid; align-items: center; padding: 0 9%;
+  background: linear-gradient(90deg,#060910f5,#080e18cf 38%,#080e1840 84%);
+}
+small { color: #d3a665; letter-spacing: .3em }
+h1 { margin: .15em 0; font: clamp(54px,min(11cqw,20cqh),152px)/1.15 Brush,Song,serif; text-shadow: 0 3px 14px #000 }
+#message { margin: 0 0 1.7em; line-height: 1.75; color: #f0dfc7 }
+#go {
+  min-height: 50px; min-width: 178px; padding: .6em 2em;
+  font-size: 19px; letter-spacing: .18em; background: #882f20; box-shadow: inset 0 0 0 4px #661f19;
+}
+#go:hover, #go.down { background: #ad442a }
+#hint, a { color: #c3b294; font-size: 13px; letter-spacing: .08em }
+a { position: absolute; bottom: 14px; right: 18px; text-decoration: none; padding: 6px }
+
+#touch { display: contents; --edge: clamp(14px,3cqw,52px); --base: clamp(22px,9cqh,84px) }
+#stick {
+  position: absolute; width: clamp(106px,14cqw,146px); aspect-ratio: 1; border-radius: 50%;
+  bottom: var(--base); left: var(--edge); display: grid; place-items: center;
+  background: radial-gradient(#181e29,#080e1660); box-shadow: inset 0 0 0 7px #caa16814;
+}
+#stick i {
+  border-radius: 50%; width: 43%; aspect-ratio: 1; border: 2px solid #e3c285;
+  background: radial-gradient(#dabe84,#947344); box-shadow: 0 3px 10px #0009;
+}
+#actions {
+  position: absolute; right: var(--edge); bottom: var(--base);
+  width: clamp(124px,16cqw,166px); aspect-ratio: 1;
+}
+#actions button { position: absolute; border-radius: 50%; width: 42%; aspect-ratio: 1; padding: 0 }
+#actions #fire { width: 53%; right: 0; bottom: 0; background: #843527; font-size: 19px }
+#actions .down { transform: scale(.93); filter: brightness(1.45) }
+#roll { left: 0; bottom: 0 }
+.cooling { opacity: .5 }
+#use { top: 0; right: 13% }
+@container (width < 620px) {
+  aside { right: 3%; top: 26%; font-size: 11px; line-height: 1.35 }
+  #mission { top: 10% }
+  #mission b { font-size: 1.2em }
+  #detail { font-size: 11px }
+}
+main.stacked #touch { --base: clamp(20px,7cqh,92px); --edge: 7cqw }
+main.stacked #actions { width: clamp(132px,25cqw,182px) }
+main.stacked #stick { width: clamp(114px,20cqw,168px) }
+@container (height < 440px) {
+  #menu { font-size: 14px }
+  #message { margin-bottom: .8em }
+  #hint { margin: .55em 0 }
+  #touch { --base: 24px; --edge: 14px }
+}
+@container (width < 500px) {
+  #menu { padding: 0 7%; font-size: 14px }
+  h1 { font-size: 16cqw }
+  #hint { font-size: 12px }
+}
+/* Earlier Safari versions lack container units. Keep the controls measurable. */
+@supports not (width: 1cqw) {
+  #touch, main.stacked #touch { --edge: 16px; --base: 24px }
+  #actions, main.stacked #actions { width: 126px }
+  #stick, main.stacked #stick { width: 110px }
+  header { font-size: 12px }
+  aside { font: 11px/1.35 Song,serif; right: 3%; top: 26% }
+  h1 { font: min(15vw,19vh)/1.15 Brush,Song,serif }
+}
