@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>向西守望 · 城门夜战</title>
+  <link rel="stylesheet" href="watch.css">
+</head>
+<body>
+  <main>
+    <div id="field">
+      <canvas id="game" width="640" height="360" tabindex="-1" aria-label="向西守望"></canvas>
+      <header hidden>
+        <section id="stats">
+          <div><strong>周戍</strong> <span id="hp"></span></div>
+          <div id="life"><i></i></div>
+          <div id="ammo"></div>
+        </section>
+        <section id="mission">
+          <b id="objective"></b>
+          <span id="detail"></span>
+        </section>
+      </header>
+      <aside>
+        <div id="keys">A D 移动 · W S 闪避枪线<br>左键瞄射 · F 连射 · E 交互<br>空格翻滚 · Esc 暂停</div>
+        <div id="pad" hidden>左杆移动 · 右杆选向<br>RT 连射 · Y 交互<br>A 翻滚 · Start 暂停</div>
+      </aside>
+    </div>
+    <button id="pause" data-action="pause" aria-label="暂停" hidden>Ⅱ</button>
+    <div id="touch" hidden>
+      <div id="stick" data-action="move" aria-label="虚拟摇杆"><i></i></div>
+      <div id="actions">
+        <button data-action="roll" id="roll">翻滚</button>
+        <button data-action="use" id="use">交互</button>
+        <button data-action="fire" id="fire">开火</button>
+      </div>
+    </div>
+    <section id="menu">
+      <div>
+        <small>向西守望　／　城门夜战</small>
+        <h1>向西守望</h1>
+        <p id="message" role="status">正在点灯…</p>
+        <button id="go" data-action="use" hidden>开始护送</button>
+        <p id="hint" hidden>按 E 或手柄 Y 确认</p>
+      </div>
+      <a href="credits.html" target="_blank" rel="noopener">局外人 OUTSIDER　·　署名与源码</a>
+    </section>
+  </main>
+  <script src="watch.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>

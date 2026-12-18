@@ -19,3 +19,14 @@ dist/
 
 # 原始截帧；用于文档的图片收在 docs/
 /shots/
+
+# Unity 生成的本地缓存与工程文件
+/Unity/[Ll]ibrary/
+/Unity/[Tt]emp/
+/Unity/[Ll]ogs/
+/Unity/[Oo]bj/
+/Unity/[Bb]uild*/
+/Unity/UserSettings/
+/Unity/MemoryCaptures/
+/Unity/*.csproj
+/Unity/*.sln*
