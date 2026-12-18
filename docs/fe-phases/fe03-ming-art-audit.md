@@ -1,3 +1,5 @@
+> **历史归档**：比赛期历史资料，仅用于回顾原版；不是个人仓库的现行设定、开发要求或待办。
+
 # Wave 1 · `fe-03-prologue-ming-art` 明朝全局美术红线体检与序章交付记录
 
 > **分支**：`feature/fe-03-prologue-ming-art`（基于 `origin/feature/fe-dual-route@cf260d9`，M0 后独立切出，零侵入后端文件，零改动热点公共渲染文件）
