@@ -10,10 +10,10 @@ Worktree: `~/dev/.wt/westward-watch/<slug>`
 
 ## 项目与边界
 
-这是《向西守望》的公开的后续开发 fork `IGNGserver/westward-watch`。比赛原版来自「局外人（OUTSIDER）」团队的 [hxsx1016/dora-game](https://github.com/hxsx1016/dora-game)，派生基线为 `dbd2a705104366bbdef67d3e4e52d4876e35c5f4`。比赛原仓只作来源与历史参考，不推回，不改其发布或协作配置。未来可能接入 IGNG Games，本次未接入，不默认部署。
+这是《向西守望》的公开的后续开发 fork `IGNGserver/westward-watch`。比赛原版来自「局外人（OUTSIDER）」团队的 [hxsx1016/dora-game](https://github.com/hxsx1016/dora-game)，派生基线为 `dbd2a705104366bbdef67d3e4e52d4876e35c5f4`。比赛原仓只作来源与历史参考，不推回，不改其发布或协作配置。后续计划接入 IGNG Games（用户自有游戏中心）；现阶段仅记录集成意向，不接接口、不配置凭据、不部署。
 
 - 游戏使用 Dora SSR + TypeScript。入口源码是 `init.ts`，引擎从 `init.lua` 启动；玩法源码在 `Script/watch/`，同名 Lua 是构建产物并随源码提交。改 TS 时用仓库推荐的 Dora SSR 版本重建，只提交与改动对应的 Lua。
-- 涉及角色、道具、场景或 UI 时，先读[明朝全局美术设定](docs/守望-明朝全局美术设定.md)；玩法、存档、输入与素材规则见[开发与验证](CONTRIBUTING.md)。保留已有存档兼容；确需变更时写迁移与回归验证。
+- 个人版的新方向、主题和美术设定待定。比赛期的剧情、美术、分工、交付与验收清单是[历史资料](docs/README.md)，不作为当前需求，也不自动沿用其中的未完成事项。玩法、存档、输入与素材规则见[开发与验证](CONTRIBUTING.md)。保留已有存档兼容；确需变更时写迁移与回归验证。
 
 ## 工作区与交付
 

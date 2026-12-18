@@ -24,7 +24,7 @@ Dora cli run -p . --entry init.lua
 | `Script/watch/fe/` | 菜单、HUD、镜头、演出与音频。小满独行线的 `outside`、`village`、`forest`、`tower` 四房由 `scenes/xiaoman3d.ts` 加载场景、角色与道具，玩法判定仍在 `play.ts`。 |
 | `assets/`、`art-source/` | 运行时分别从 `assets/art/`、`assets/audio/`、`assets/font/`、`assets/xiaoman3d/` 读取贴图、声音、字体与 GLB。分层源稿、品牌母图与素材来源在 `art-source/`。 |
 | `tools/`、`.github/workflows/` | 本地审计、引擎回归、平台引导与组包脚本，以及持续集成和发行工作流。 |
-| `docs/` | 剧本、美术设定、阶段计划与历次验收记录。美术改动先读[明朝全局美术设定](docs/守望-明朝全局美术设定.md)。 |
+| `docs/` | [文档索引](docs/README.md)：区分比赛期历史资料与仍可查阅的技术、试玩和素材说明。历史资料不决定个人版的方向、主题或开发待办。 |
 
 ## 存档与回归
 
