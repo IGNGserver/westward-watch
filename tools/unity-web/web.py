@@ -135,17 +135,17 @@ def serve(port, smoke=False):
     if SCRATCH not in site.parents or site.name != "site":
         raise SystemExit("Invalid Web root")
     payload(site)
-    with http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=site)) as http:
-        print(f"http://127.0.0.1:{http.server_port}/  ({site})", flush=True)
+    with http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=site)) as server:
+        print(f"http://127.0.0.1:{server.server_port}/  ({site})", flush=True)
         if smoke:
-            threading.Thread(target=http.serve_forever, daemon=True).start()
+            threading.Thread(target=server.serve_forever, daemon=True).start()
             try:
                 subprocess.run(["node", str(Path(__file__).with_name("smoke.cjs")),
-                                f"http://127.0.0.1:{http.server_port}/"], check=True)
+                                f"http://127.0.0.1:{server.server_port}/"], check=True)
             finally:
-                http.shutdown()
+                server.shutdown()
         else:
-            http.serve_forever()
+            server.serve_forever()
 
 
 if __name__ == "__main__":
