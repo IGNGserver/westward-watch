@@ -2,9 +2,9 @@
 
 ## 检出与运行
 
-共享仓库为 `hxsx1016/dora-game`，默认分支为 `main`。首个公开试玩版 `v0.1.0` 以 `feature/dev-20261127` 合入 [PR #39](https://github.com/hxsx1016/dora-game/pull/39) 后的提交 `55826e793a38d4b27907c4d4204734c6fcb76091` 为玩法基线。发行标签指向合入后的 `main` 提交。
+当前开发仓是公开的 GitHub fork [IGNGserver/westward-watch](https://github.com/IGNGserver/westward-watch)，默认分支为 `main`。它由「局外人（OUTSIDER）」团队的[比赛原仓](https://github.com/hxsx1016/dora-game)主线派生；原仓和公开试玩不在本仓维护。
 
-接手任务时用 `git remote -v`、`git fetch origin --prune` 和 `git status -sb` 确认远端与当前检出，按任务指定的 SHA 创建工作树。用 `git branch -r --sort=-committerdate` 及打开的 PR 核对同模块工作与合入目标。长任务协作见 [AGENTS.md](AGENTS.md)。
+两台开发机用 `wt new westward-watch <slug>` 从 `origin/main` 创建独立工作区，不在主目录锚点开发；提交、合并和发布规则见 [AGENTS.md](AGENTS.md)。
 
 仓库已含可运行的 Lua。在 Dora SSR 中打开含 `init.lua` 的项目根目录，即可从该文件启动。开发环境使用 Dora SSR 1.10.2.6；以下命令需先启动引擎并连接本机 Web IDE，将 `Dora` 换成本机可执行文件。首次编辑 TypeScript 时安装类型声明，修改后构建，再运行正式入口。
 
@@ -47,15 +47,15 @@ Dora cli run -p . --entry init.lua
 3. 按改动在引擎项目上下文用 `dofile("tools/verify-session-save.lua")` 等脚本回归。片头用 `verify-brand-splash.lua`，正式局续读用 `verify-session-save.lua`，Windows 存档布局用 `verify-windows-portable.lua`，红布车用 `verify-p1-gameplay.lua`，低模四房用 `verify-xiaoman3d.lua`，原生后处理朝向用 `verify-postfx-orientation.lua`，各端输入隔离用 `verify-target-isolation.lua`。
 4. 改输入、渲染或打包时记录设备、系统、分辨率和实际启动结果。提交前执行 `git diff --cached --check` 和 `git diff --cached --stat`，提交信息沿用 `类型(范围): 变更摘要`。
 
-## 公开试玩发行
+## 比赛版发行流程（历史参考）
 
-发行负责人先将整理后的变更合入 `main`，核对该提交的仓库检查、包体和试玩结果，再打 `v0.1.0` 标签。各端从同一发行提交构建。
+以下为比赛仓原有三端组包方式，不是当前 fork 的发布指令。此仓暂不发布或部署，也不沿用比赛仓的发布凭据。首发前需单独确认版本、目标、运行环境、签名和许可，用户批准后才启用适用工作流。
 
 - **Windows 通用便携包**使用 [Windows 发行工作流](.github/workflows/release-windows.yml)。`v*` 标签触发 `windows-x64.zip` 组装，并在 Windows 上检查包体结构、PE 元数据、便携启动及只读回退。本地组包入口为 `tools/make-windows-pack.sh`（源码包可用 `tools/make-dora-source-pack.sh` 本地按需打包）；Windows 包需要 Dora SSR v1.10.2 引擎及 Win32 启动器。
 - **Android 通用包**由 [Android 发行工作流](.github/workflows/release-android.yml) 构建 `android-universal.apk`（兼容 `arm64-v8a` / `armeabi-v7a`，支持触屏与手柄、横竖屏自适应）。上传至公开发行页需要正式签名。
 - **Web 网页离线包**由 [Web 工作流](.github/workflows/deploy-web.yml) 随版本标签构建并上传 `web-html.zip` 到同版 Release。完整解压后打开 `WestwardWatch-Web/WestwardWatch.html`（运行时、资源分片、品牌图标与引擎许可统一收拢在 `runtime/`）。部署 GitHub Pages 是单独的可选步骤。
 
-发行页文案最开头列出三个主包的直链下载，各包完整性可通过 GitHub Release 资产自带的 `sha256` 摘要核验。玩家下载入口统一指向 [GitHub Releases](https://github.com/hxsx1016/dora-game/releases)。
+原比赛版安装包仍在[比赛版 Releases](https://github.com/hxsx1016/dora-game/releases)，不代表本仓已发布。
 
 ## 包体优化与素材重制
 

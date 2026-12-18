@@ -1,8 +1,10 @@
-# 向西守望
+# 向西守望 · Westward Watch
+
+> 本仓是比赛结束后独立维护的公开 fork，继承「局外人（OUTSIDER）」团队的[比赛原版](https://github.com/hxsx1016/dora-game)。下列试玩包与说明对应比赛原版，本仓尚未发布自己的版本。
 
 明初温州宁村所遇袭。你先扮演戍卒周戍，护送八岁的妹妹小满穿过街市，在城门断后。守点结束时，周戍若还剩至少八成生命，就能背起妹妹，走过五段山道；否则由小满独自潜行，循灯去找北塔。
 
-**[下载最新公开试玩版](https://github.com/hxsx1016/dora-game/releases/latest)**
+**[下载比赛原版的公开试玩包](https://github.com/hxsx1016/dora-game/releases/latest)**
 
 | 设备 | 下载与启动 |
 | --- | --- |
